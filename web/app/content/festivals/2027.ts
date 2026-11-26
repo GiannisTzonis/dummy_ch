@@ -55,6 +55,7 @@ const data: FestivalInput = {
           "**8–11 July 2027** – 45th International Choral Festival and 31st International Choral Competition of Preveza",
         ],
       },
+      { anchor: "programme" }, // the section's link target in every language (news/preliminary-programme-2027)
       { heading: "Preliminary Programme", level: 2, align: "center" },
       { list: ["[Wed 7](#en-wed)", "[Thu 8](#en-thu)", "[Fri 9](#en-fri)", "[Sat 10](#en-sat)", "[Sun 11](#en-sun)"] },
       { anchor: "en-wed" },
@@ -217,6 +218,7 @@ const data: FestivalInput = {
           "**8–11 Ιουλίου 2027** – 45ο Διεθνές Χορωδιακό Φεστιβάλ και 31ος Διεθνής Χορωδιακός Διαγωνισμός Πρέβεζας",
         ],
       },
+      { anchor: "programme" }, // the section's link target in every language (news/preliminary-programme-2027)
       { heading: "Προκαταρκτικό Πρόγραμμα", level: 2, align: "center" },
       { list: ["[Τετ 7](#el-wed)", "[Πεμ 8](#el-thu)", "[Παρ 9](#el-fri)", "[Σαβ 10](#el-sat)", "[Κυρ 11](#el-sun)"] },
       { anchor: "el-wed" },

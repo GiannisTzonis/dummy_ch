@@ -72,6 +72,17 @@ const data: HomePageContent = {
   ],
   newsItems: [
     {
+      // added 2026-11-26: news/preliminary-programme-2027
+      title: {
+        en: "The preliminary programme of the 45th International Choral Festival of Preveza",
+        el: "Το προκαταρκτικό πρόγραμμα του 45ου Διεθνούς Χορωδιακού Φεστιβάλ Πρέβεζας",
+      },
+      date: { en: "November 2026", el: "Νοέμβριος 2026" },
+      href: "/news/preliminary-programme-2027",
+      thumbnail: "/img/fest-logo.webp",
+      added: true,
+    },
+    {
       // added 2026-10-11: press release, news/berlin-nikopolis-genk-2026
       title: {
         en: "A month full of choral music: Berlin, Ancient Nikopolis and Genk",

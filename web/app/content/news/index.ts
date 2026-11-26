@@ -7,6 +7,7 @@ import december2025 from "./december-2025";
 import berlinNikopolisGenk2026 from "./berlin-nikopolis-genk-2026"; // added after the migration
 import nikopolis2026 from "./nikopolis-2026"; // added after the migration
 import taipeiLenaHerber2026 from "./taipei-lena-herber-2026"; // added after the migration
+import preliminaryProgramme2027 from "./preliminary-programme-2027"; // added after the migration
 
 // Add each new post's import here as it's extracted -- see MIGRATION.md
 // for which posts are still pending.
@@ -20,4 +21,5 @@ export const newsPosts = [
   berlinNikopolisGenk2026,
   nikopolis2026,
   taipeiLenaHerber2026,
+  preliminaryProgramme2027,
 ];

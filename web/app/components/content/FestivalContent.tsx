@@ -650,7 +650,12 @@ export function FestivalContent({
   if (starts[0] !== 0) sections.push({ blocks: wide.slice(0, starts[0] ?? wide.length) });
   starts.forEach((s, k) => {
     const h = asHeading(wide[s])!;
-    sections.push({ id: slug(h.heading, k), heading: h, blocks: wide.slice(s + 1, starts[k + 1] ?? wide.length) });
+    // an anchor just before a section title names the section: a link target that is the same in
+    // every language (e.g. "#programme" on Festival 2027, linked from the news), unlike the slug
+    const prev = sections[sections.length - 1];
+    const named = prev ? prev.blocks.slice(anchorTail(prev.blocks)) : [];
+    if (prev && named.length) prev.blocks = prev.blocks.slice(0, anchorTail(prev.blocks));
+    sections.push({ id: named.length ? anchorId(named[named.length - 1]) : slug(h.heading, k), heading: h, blocks: wide.slice(s + 1, starts[k + 1] ?? wide.length) });
   });
   // no introduction above the legacy page's main column (2026), but plain text opening it: that
   // text is the introduction, beside the poster
