@@ -23,6 +23,27 @@ const data: StaticPageContent = {
             "narrow": 4
           },
           {
+            "img": "/img/fest-2026.webp",
+            "href": "@/festival/2026"
+          },
+          "6 - 12 July 2026",
+          {
+            "heading": "[44th International Choral Festival of Preveza](@/festival/2026)",
+            "level": 4
+          },
+          {
+            "list": [
+              "30th International Choral Competition",
+              "7th Seminar for Choral Conductors"
+            ]
+          },
+          {
+            "narrow": 0
+          },
+          {
+            "narrow": 4
+          },
+          {
             "img": "/img/fest-2025.webp",
             "href": "@/festival/2025"
           },
@@ -566,6 +587,27 @@ const data: StaticPageContent = {
             "heading": "Προηγούμενα Διεθνή Χορωδιακά Φεστιβάλ",
             "level": 1,
             "align": "center"
+          },
+          {
+            "narrow": 4
+          },
+          {
+            "img": "/img/fest-2026.webp",
+            "href": "@/festival/2026"
+          },
+          "6 - 12 Ιουλίου 2026",
+          {
+            "heading": "[44ο Διεθνές Χορωδιακό Φεστιβάλ Πρέβεζας](@/festival/2026)",
+            "level": 4
+          },
+          {
+            "list": [
+              "30ος Διεθνής Χορωδιακός Διαγωνισμός",
+              "7ο Σεμινάριο Μαέστρων Χορωδιών"
+            ]
+          },
+          {
+            "narrow": 0
           },
           {
             "narrow": 4

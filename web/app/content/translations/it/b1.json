@@ -117,6 +117,10 @@
   "align": "center"
  },
  "0e71c43b": "Cori partecipanti, una giuria internazionale e quattro giorni di musica a Preveza.",
+ "0f013d3f": {
+  "heading": "[44° Festival corale internazionale di Preveza](@/festival/2026)",
+  "level": 4
+ },
  "0f14ac99": "10:30",
  "1080ec27": {
   "stats": {
@@ -1502,6 +1506,7 @@
   "level": 2,
   "align": "center"
  },
+ "b275a859": "6 - 12 luglio 2026",
  "b30365f6": {
   "heading": "Giovedì 8 luglio 2027",
   "level": 2
@@ -1809,6 +1814,12 @@
  "d439ba30": "The All-American Boys Chorus, Anaheim CA US — Wesley Martin",
  "d4646819": "Il Gøtu Kirkju Ungdómskór (Gøtu Church Youth Choir) è stato fondato nel settembre 2011 e fa parte della chiesa luterana locale del villaggio di Gøta, nelle Isole Fær Øer. Il coro è composto da circa 30 giovani cantanti, ragazze e ragazzi, e la sua missione è eseguire musica corale a un livello artistico alto e coinvolgente, mantenendo un'intensa attività concertistica in tutto il paese. Dal 2014 il coro cerca regolarmente sfide artistiche oltre le Isole Fær Øer, partecipando a eventi e festival corali internazionali in Italia, Austria, Lettonia, Svezia, Germania, Corea del Sud e Danimarca. Tra le sue partecipazioni figurano gli European Choir Games di Riga, l'Helsingborg International Choir Festival, il Johannes Brahms International Choir Festival di Wernigerode, i World Choir Games in Corea del Sud, il Summa Cum Laude Festival di Vienna e gli European Choir Games di Aarhus. In queste occasioni il coro ha ottenuto diversi piazzamenti di rilievo e riconoscimenti. Il coro è diretto dal suo fondatore, Símun Hammer, organista e cantore presso la chiesa di Gøta. Ha conseguito un Master in musica sacra presso la Royal Academy of Music di Aarhus, in Danimarca, ed è attivo anche come organista concertista, educatore, compositore e arrangiatore di musica corale.",
  "d543972d": "Ogni coro deve inviare quanto segue entro il 1 maggio 2027:",
+ "d5861b90": {
+  "list": [
+   "30° Concorso corale internazionale",
+   "7° Seminario per direttori di coro"
+  ]
+ },
  "d5999696": {
   "heading": "Giovedì 9 luglio 2026",
   "level": 2

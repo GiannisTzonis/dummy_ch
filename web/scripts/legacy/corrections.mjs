@@ -306,6 +306,39 @@ export const baseCorrections = [
   },
 
   // --- new content (approved additions, not legacy mistakes) ---------------------------------
+  ...[["previousFestivals.html", "ICFP2026.html", "6 - 12 July 2026", "44th International Choral Festival of Preveza", "30th International Choral Competition", "7th Seminar for Choral Conductors"],
+      ["previousFestivalsGreek.html", "ICFP2026-el.html", "6 - 12 Ιουλίου 2026", "44ο Διεθνές Χορωδιακό Φεστιβάλ Πρέβεζας", "30ος Διεθνής Χορωδιακός Διαγωνισμός", "7ο Σεμινάριο Μαέστρων Χορωδιών"]]
+    .map(([file, href, dates, title, competition, seminar]) => ({
+      why: "Previous Festivals (owner, 2026-11-27): the 2026 festival is over, its card goes first, like the 2025 one",
+      files: [file],
+      find: "<!-- 2025 -->",
+      replace: `<!-- 2026 -->
+                <div
+                    class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
+                    <a href="${href}" class="block relative w-full pt-[133%] bg-gray-200 overflow-hidden">
+                        <img src="img/fest-2026.jpg" alt="44th Festival Poster"
+                            class="absolute inset-0 w-full h-full object-cover lg:hover:scale-105 transition-transform duration-300">
+                    </a>
+                    <div class="p-6 flex flex-col flex-grow items-start justify-start text-start">
+                        <p class="text-sm text-gray-500 font-medium mb-2 relative right-3">${dates}</p>
+                        <a href="${href}">
+                            <h4 class="text-lg font-bold text-gray-900 mb-4 hover:text-blue-600 transition-colors">
+                                ${title}
+                            </h4>
+                        </a>
+                        <ul class="space-y-2 mt-auto">
+                            <li class="text-gray-800 flex items-start font-semibold">
+                                <span>${competition}</span>
+                            </li>
+                            <li class="text-gray-800 flex items-start font-semibold">
+                                <span>${seminar}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 2025 -->`,
+    })),
   {
     why: "New collaboration (2026-10-11): Musica Orbis, Prague Festival 2027 -- added after the last collaborator",
     files: ["index.html", "indexGreek.html"],
