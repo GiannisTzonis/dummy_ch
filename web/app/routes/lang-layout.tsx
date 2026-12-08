@@ -1,6 +1,7 @@
 import { Outlet, useMatches } from "react-router";
 import { Navbar } from "~/components/Navbar";
 import { Footer } from "~/components/Footer";
+import { Supporters } from "~/components/Supporters";
 import { TranslationNotice } from "~/components/TranslationNotice";
 import { useLocale } from "~/lib/locale";
 
@@ -15,6 +16,7 @@ export default function LangLayout() {
       <main className="flex-1" lang={fallback ? "en" : undefined}>
         <Outlet />
       </main>
+      <Supporters />
       <Footer />
       {fallback && <TranslationNotice locale={locale} />}
     </div>
