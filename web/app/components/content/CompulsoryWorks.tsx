@@ -6,7 +6,7 @@ import { ArtIcon } from "~/components/ArtIcons";
 
 // The compulsory works of the 2027 competition, inside the festival page's own section (its
 // content places it with {embed: "compulsory-works-2027"} under the section title): an
-// introduction, then each category with a card per work (prize, title, composer, voicing, text,
+// introduction, then each category with a card per work (prize or the jury's recommendation, title, composer, voicing, text,
 // duration), its score to download and, where the committee sent one, its recording to play.
 
 // **bold** and [text](href) ("@/path": a page in the visitor's language)
@@ -36,6 +36,7 @@ const medal = {
   1: "from-[#f3d36b] to-[#b8891f] text-[#4a3505]",
   2: "from-[#eef1f5] to-[#9aa4b1] text-[#2a313b]",
   3: "from-[#e9b385] to-[#9c5a2c] text-[#3b1d07]",
+  recommended: "from-brand-navy-light to-brand-navy text-white",
 } as const;
 
 function WorkCard({ work, locale }: { work: CompulsoryWork; locale: Locale }) {
@@ -44,7 +45,7 @@ function WorkCard({ work, locale }: { work: CompulsoryWork; locale: Locale }) {
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-navy via-[#5b3f8f] to-brand-maroon" />
       <p className="type-caption flex items-center gap-2.5 font-semibold text-muted">
         <span aria-hidden="true" className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[13px] font-bold shadow-sm ring-1 ring-black/10 ${medal[work.prize]}`}>
-          {work.prize}
+          {work.prize === "recommended" ? <span className="text-[15px] leading-none">★</span> : work.prize}
         </span>
         {tr(labels.prize[work.prize], locale)}
       </p>
@@ -99,7 +100,8 @@ export function CompulsoryWorks() {
       {page.categories.map((c) => (
         <div key={c.id} id={c.id} className="scroll-mt-40">
           <h3 className="type-h3 pt-10 text-ink">{tr(c.name, locale)}</h3>
-          <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* four works: two by two, so none is left alone on a row */}
+          <ul className={`mt-6 grid gap-6 md:grid-cols-2 ${c.works.length === 4 ? "" : "lg:grid-cols-3"}`}>
             {c.works.map((w) => (
               <li key={w.title}>
                 <WorkCard work={w} locale={locale} />
