@@ -161,4 +161,19 @@ fs.writeFileSync(
   path.join(out, "index.html"),
   `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Armonia Choir | International Choral Festival of Preveza, Greece</title>\n<link rel="canonical" href="${SITE}/en/">\n${rootPreview}\n<meta http-equiv="refresh" content="0; url=/en/">\n<script>location.replace("/en/" + location.search + location.hash);</script>\n</head>\n<body><a href="/en/">${SITE}/en/</a></body>\n</html>\n`
 );
+// addresses without a language (/festival/2026/, /news/…/): the site had them before the languages came
+// and Google still asks for them (404 in Search Console, 2026-12-14). Each one gets a bare redirect to its
+// English page, unless a file already lives there.
+let bare = 0;
+for (const f of walk(path.join(out, "en"))) {
+  const route = path.relative(path.join(out, "en"), path.dirname(f)).split(path.sep).join("/");
+  if (!route) continue;
+  const dest = path.join(out, route, "index.html");
+  if (LOCALES.includes(route.split("/")[0]) || fs.existsSync(dest)) continue;
+  const to = `/en/${route}/`;
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Armonia Choir</title>\n<link rel="canonical" href="${abs(to)}">\n<meta http-equiv="refresh" content="0; url=${to}">\n<script>location.replace(${JSON.stringify(to)} + location.search + location.hash);</script>\n</head>\n<body><a href="${to}">${abs(to)}</a></body>\n</html>\n`);
+  bare++;
+}
+console.log(`seo: ${bare} redirects from addresses without a language to the English page`);
 console.log(`seo: ${pages.length} pages tagged (${[...fallbackRoutes].filter((r) => !originalOf(r)).length} not yet translated, pointed at the English; ${[...fallbackRoutes].filter(originalOf).length} copies, pointed at their original), sitemap.xml (${entries.length} URLs), robots.txt, 404.html, index.html (redirect)`);
